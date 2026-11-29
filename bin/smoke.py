@@ -182,13 +182,13 @@ def main() -> int:
             (
                 "selected",
                 lambda: non_empty_str(
-                    "selected", client.selected(TARGET, selector="h1", **PAGE_OPTS)
+                    "selected", client.selected(TARGET, selector="title", **PAGE_OPTS)
                 ),
             ),
             (
                 "selected_multiple",
                 lambda: check_selected_multiple(
-                    client.selected_multiple(TARGET, selectors=["h1", "p"], **PAGE_OPTS)
+                    client.selected_multiple(TARGET, selectors=["title", "p"], **PAGE_OPTS)
                 ),
             ),
             (

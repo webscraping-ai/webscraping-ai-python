@@ -41,8 +41,8 @@ html = client.html("https://example.com")
 text = client.text("https://example.com", text_format="json", return_links=True)
 
 # CSS-selected HTML
-heading = client.selected("https://example.com", selector="h1")
-multiple = client.selected_multiple("https://example.com", selectors=["h1", "p"])
+title = client.selected("https://example.com", selector="title")
+multiple = client.selected_multiple("https://example.com", selectors=["title", "p"])
 
 # LLM-powered helpers
 answer = client.question("https://example.com", question="What is the page title?")
@@ -215,7 +215,7 @@ print(local["pagination"]["pages_returned"])  # 2
 The response dict has `search_parameters` (`engine`, `q`, `gl`, `hl`, `page`, plus
 `pages` when > 1 and `location_requested`, `location_used`, `lat`, `lon`, `radius`
 when relevant), `search_information` (`query_displayed`, `organic_results_state`,
-optional `showing_results_for` and `total_results`), `organic_results` (`position`,
+optional `showing_results_for`), `organic_results` (`position`,
 `title`, `link`, `domain`, `displayed_link`, optional `snippet` and `date`, and `page`
 when `pages` > 1), optional `related_searches` (`query`), and `pagination` (`current`,
 optional `next`, and `pages_returned` when `pages` > 1). `position` is 1-based within

@@ -12,6 +12,9 @@
 - Docs: the `/ai/fields` `result` wrapper is documented in the API spec now, so
   it is no longer described as a divergence; every value is a string or `None`.
 - Docs: mention `proxy="auto"` alongside the datacenter/residential/stealth tiers.
+- Docs: example.com no longer has an `<h1>`, so the README and `bin/smoke.py`
+  select `title` (and `title`, `p`); `search_information.total_results` is no
+  longer returned.
 - `bin/smoke.py`: the `/data` any-site check also accepts a 500 `ai_unavailable`.
 
 ## 4.3.0 — 2026-10-24

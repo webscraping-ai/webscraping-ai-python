@@ -3,6 +3,8 @@
 ## Unreleased
 ### Changed
 
+- Docs: `text()` returns the page as Markdown (boilerplate stripped, headings,
+  lists and links kept), not "visible text".
 - Docs: `data(country=...)` has no fixed `us` default. Without it, Indeed
   country sites (e.g. `uk.indeed.com`) use that site's country and everything
   else uses `us`; some dedicated parsers ignore it.

@@ -111,7 +111,7 @@ class AsyncClient:
         error_on_redirect: Optional[bool] = None,
         js_script: Optional[str] = None,
     ) -> Union[str, Any]:
-        """``GET /text`` — visible text of a page."""
+        """``GET /text`` — the page as Markdown (boilerplate stripped)."""
         return await self._get(
             "/text",
             url=url,

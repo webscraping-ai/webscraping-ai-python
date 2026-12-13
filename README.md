@@ -37,7 +37,7 @@ client = Client(api_key="YOUR_API_KEY")
 # Page HTML
 html = client.html("https://example.com")
 
-# Visible text, optionally as a structured JSON response
+# Page as Markdown (boilerplate stripped), optionally wrapped in JSON
 text = client.text("https://example.com", text_format="json", return_links=True)
 
 # CSS-selected HTML

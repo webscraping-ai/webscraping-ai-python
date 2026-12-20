@@ -183,8 +183,8 @@ and `location` are sent as given.
 | `engine`   | `str`   | `"google"` | Search engine; currently only `google`        |
 | `gl`       | `str`   | location's country, else `"us"` | Two-letter country code for the search |
 | `hl`       | `str`   | `"en"`     | Two-letter language code for the results      |
-| `page`     | `int`   | `1`        | Results page number (10 per page); 1–100, server rejects > 100 with a 400 |
-| `pages`    | `int`   | `1`        | Consecutive pages to fetch from `page`, 1–5, as one de-duplicated list |
+| `page`     | `int`   | `1`        | Results page number (10 per page), 1–3; Google requires sign-in beyond page 3, so the server rejects higher pages with a 400 (not billed) |
+| `pages`    | `int`   | `1`        | Consecutive pages to fetch from `page`, 1–3, as one de-duplicated list; a run that would go past page 3 stops there |
 | `location` | `str`   | —          | Location name (`"Austin,Texas,United States"`, `"Austin, TX"`, `"Москва"`) or an id from `serp_locations` |
 | `uule`     | `str`   | —          | Google-encoded location (`w+CAIQICI…` or `a+…`) |
 | `lat`      | `float` | —          | Latitude in decimal degrees (with `lon`)      |
@@ -196,7 +196,9 @@ otherwise the capital of the `gl` country, so repeats and later pages are consis
 `gl` defaults to the location's country. Use only one of `location`, `uule` or
 `lat`/`lon`; an unknown location or a bad combination gets a 400 from the server (not
 billed). `lat`/`lon` are sent as plain decimals rounded to 7 places. `pages` fetches
-consecutive pages as one de-duplicated list, billed per page returned.
+consecutive pages as one de-duplicated list, billed per page returned. A run that
+would go past page 3, where Google requires sign-in, stops at page 3 and is billed for
+the pages returned; `pagination["pages_capped"]` is then `True`.
 
 ```python
 results = client.serp("coffee machines", gl="gb", page=2)
@@ -218,7 +220,8 @@ when relevant), `search_information` (`query_displayed`, `organic_results_state`
 optional `showing_results_for`), `organic_results` (`position`,
 `title`, `link`, `domain`, `displayed_link`, optional `snippet` and `date`, and `page`
 when `pages` > 1), optional `related_searches` (`query`), and `pagination` (`current`,
-optional `next`, and `pages_returned` when `pages` > 1). `position` is 1-based within
+optional `next` (absent on the last page and after page 3), `pages_returned` when
+`pages` > 1, and `pages_capped` (`True`) when the run stopped at page 3). `position` is 1-based within
 the page, or counts through the combined list when `pages` > 1. Optional keys are
 absent when the engine does not show them, so use `.get()` for those.
 

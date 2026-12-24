@@ -18,6 +18,9 @@
   select `title` (and `title`, `p`); `search_information.total_results` is no
   longer returned.
 - `bin/smoke.py`: the `/data` any-site check also accepts a 500 `ai_unavailable`.
+- CI tests on Python 3.11 through 3.15 (3.9 and 3.10 are end-of-life),
+  and the package lists the Python 3.14 and 3.15 classifiers.
+  `requires-python` is still `>=3.9`.
 
 ## 4.3.0 — 2026-10-24
 ### Added

@@ -9,16 +9,11 @@ on:
 jobs:
   test:
     name: Test (Python ${{ matrix.python }})
-    runs-on: ${{ matrix.os || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.9", "3.10", "3.11", "3.12", "3.13"]
-        include:
-          # actions/python-versions has no 3.9 build for Ubuntu 26.04 (the
-          # current ubuntu-latest), so pin 3.9 to an image that still has one.
-          - python: "3.9"
-            os: ubuntu-24.04
+        python: ["3.11", "3.12", "3.13", "3.14", "3.15"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

@@ -333,8 +333,9 @@ class AsyncClient:
         non-blank ``str``, ``page``, ``pages`` or ``radius`` is not an ``int``
         >= 1, or ``lat``/``lon`` is not a finite number. ``q`` and ``location``
         are sent untrimmed. Upper bounds are left to the server (see
-        https://webscraping.ai/docs#serp), which rejects an out-of-range value
-        with a 400 (not billed).
+        https://webscraping.ai/docs#serp): an out-of-range ``page`` or
+        ``radius`` gets a 400 (not billed), and a ``pages`` run past the page
+        limit stops there (``pagination.pages_capped``).
         """
         query = build_serp_params(q, engine, gl, hl, page, pages, location, uule, lat, lon, radius)
         return await self._request("/serp", query)

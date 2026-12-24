@@ -21,7 +21,8 @@
 - Docs: `serp()` no longer states numeric `page`/`pages` limits (the old
   1–100 and 1–5 are out of date); the current limits are in the API docs
   (https://webscraping.ai/docs#serp). The README and docstrings mention
-  `pagination["pages_capped"]` (`True` when the API stopped a `pages` run at its page limit).
+  `pagination["pages_capped"]` (`True` when the API stopped a `pages` run at
+  its page limit).
 
 ## 4.3.0 — 2026-10-24
 ### Added

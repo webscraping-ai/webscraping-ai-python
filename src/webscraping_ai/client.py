@@ -322,20 +322,19 @@ class Client:
         ``radius``). Combining ``location``, ``uule`` and ``lat``/``lon``, or an
         unknown location, gets a 400 from the server (not billed).
 
-        ``pages`` (1-3) fetches that many consecutive pages, starting at
+        ``pages`` fetches that many consecutive pages, starting at
         ``page``, as one de-duplicated list: ``position`` counts through the
         combined list, each organic result gets a ``page`` key and
-        ``pagination.pages_returned`` says how many pages came back. A run
-        that would go past page 3, where Google requires sign-in, stops at
-        page 3 and is billed for the pages returned;
-        ``pagination.pages_capped`` is then ``True``.
+        ``pagination.pages_returned`` says how many pages came back. The API
+        may stop early; ``pagination.pages_capped`` is ``True`` when it stopped
+        at its page limit.
 
         Raises :class:`ValueError` before any request when ``q`` is not a
         non-blank ``str``, ``page``, ``pages`` or ``radius`` is not an ``int``
         >= 1, or ``lat``/``lon`` is not a finite number. ``q`` and ``location``
-        are sent untrimmed. Upper bounds (``page`` 3, ``radius`` 1000) are
-        left to the server, which rejects them with a 400 (not billed); the
-        server also cuts a ``pages`` run at page 3.
+        are sent untrimmed. Upper bounds are left to the server (see
+        https://webscraping.ai/docs#serp), which rejects an out-of-range value
+        with a 400 (not billed).
         """
         query = build_serp_params(q, engine, gl, hl, page, pages, location, uule, lat, lon, radius)
         return self._request("/serp", query)

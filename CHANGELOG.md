@@ -19,7 +19,7 @@
   longer returned.
 - `bin/smoke.py`: the `/data` any-site check also accepts a 500 `ai_unavailable`.
 - Docs: `serp()` no longer states numeric `page`/`pages` limits (the old
-  1–100 and 1–5 were wrong); the current limits are in the API docs
+  1–100 and 1–5 are out of date); the current limits are in the API docs
   (https://webscraping.ai/docs#serp). The README and docstrings mention
   `pagination["pages_capped"]` (`True` when the API stopped a `pages` run at its page limit).
 

@@ -23,9 +23,9 @@
   (https://webscraping.ai/docs#serp). The README and docstrings mention
   `pagination["pages_capped"]` (`True` when the API stopped a `pages` run at
   its page limit).
-- CI tests on Python 3.11 through 3.15 (3.9 and 3.10 are end-of-life),
-  and the package lists the Python 3.14 and 3.15 classifiers.
-  `requires-python` is still `>=3.9`.
+- **Breaking:** requires Python 3.11 or newer (`requires-python` was
+  `>=3.9`; 3.9 and 3.10 are end-of-life). CI tests on Python 3.11 through
+  3.15, and the classifiers list 3.11 to 3.15.
 
 ## 4.3.0 — 2026-10-24
 ### Added

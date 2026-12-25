@@ -183,8 +183,8 @@ and `location` are sent as given.
 | `engine`   | `str`   | `"google"` | Search engine; currently only `google`        |
 | `gl`       | `str`   | location's country, else `"us"` | Two-letter country code for the search |
 | `hl`       | `str`   | `"en"`     | Two-letter language code for the results      |
-| `page`     | `int`   | `1`        | Results page number (10 per page); 1–100, server rejects > 100 with a 400 |
-| `pages`    | `int`   | `1`        | Consecutive pages to fetch from `page`, 1–5, as one de-duplicated list |
+| `page`     | `int`   | `1`        | Results page to fetch (10 per page); see the [API docs](https://webscraping.ai/docs#serp) for the range |
+| `pages`    | `int`   | `1`        | Number of consecutive pages to fetch from `page`, as one de-duplicated list; the API may stop early, see `pagination` |
 | `location` | `str`   | —          | Location name (`"Austin,Texas,United States"`, `"Austin, TX"`, `"Москва"`) or an id from `serp_locations` |
 | `uule`     | `str`   | —          | Google-encoded location (`w+CAIQICI…` or `a+…`) |
 | `lat`      | `float` | —          | Latitude in decimal degrees (with `lon`)      |
@@ -218,7 +218,8 @@ when relevant), `search_information` (`query_displayed`, `organic_results_state`
 optional `showing_results_for`), `organic_results` (`position`,
 `title`, `link`, `domain`, `displayed_link`, optional `snippet` and `date`, and `page`
 when `pages` > 1), optional `related_searches` (`query`), and `pagination` (`current`,
-optional `next`, and `pages_returned` when `pages` > 1). `position` is 1-based within
+optional `next`, `pages_returned` when `pages` > 1, and `pages_capped` when the API
+stopped the run at its page limit). `position` is 1-based within
 the page, or counts through the combined list when `pages` > 1. Optional keys are
 absent when the engine does not show them, so use `.get()` for those.
 

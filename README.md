@@ -21,7 +21,7 @@ reference.
 pip install webscraping_ai
 ```
 
-Requires Python 3.9 or newer.
+Requires Python 3.11 or newer.
 
 ## Quick start
 

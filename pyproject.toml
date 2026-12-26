@@ -7,7 +7,7 @@ name = "webscraping_ai"
 dynamic = ["version"]
 description = "Official Python client for the WebScraping.AI API."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 license = { file = "LICENSE" }
 authors = [{ name = "WebScraping.AI Support", email = "support@webscraping.ai" }]
 keywords = ["webscraping", "scraping", "api", "llm", "crawler"]
@@ -17,11 +17,11 @@ classifiers = [
   "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.9",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Topic :: Internet :: WWW/HTTP",
   "Topic :: Software Development :: Libraries :: Python Modules",
   "Typing :: Typed",
@@ -42,7 +42,7 @@ dev = [
   "pytest>=8.0",
   "pytest-asyncio>=0.23",
   "respx>=0.21",
-  "ruff>=0.6",
+  "ruff>=0.9",
   "mypy>=1.10",
 ]
 
@@ -67,7 +67,7 @@ testpaths = ["tests"]
 asyncio_mode = "auto"
 
 [tool.ruff]
-target-version = "py39"
+target-version = "py311"
 line-length = 100
 src = ["src", "tests"]
 
@@ -82,16 +82,16 @@ select = [
   "RUF",           # ruff-specific
 ]
 ignore = [
-  "UP006", "UP007", "UP035",  # keep typing.List/Dict/Optional for 3.9 compat without `from __future__`
+  # Keep the existing typing.List/Dict/Optional style. It was needed for 3.9;
+  # moving to builtin generics and `X | None` is a separate cleanup.
+  "UP006", "UP007", "UP035", "UP045",
 ]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["B011"]
 
 [tool.mypy]
-# 3.10 is the lowest version recent mypy supports as a target; runtime support
-# is still 3.9+ (ruff's target-version=py39 guards against 3.10-only syntax).
-python_version = "3.10"
+python_version = "3.11"
 strict = true
 files = ["src/webscraping_ai"]
 warn_unused_ignores = true

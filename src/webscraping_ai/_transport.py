@@ -157,7 +157,7 @@ def build_serp_params(
 def build_serp_locations_params(q: Optional[str], limit: Any) -> Dict[str, Any]:
     """Validate ``serp_locations`` arguments and return its query params (``api_key`` not included).
 
-    ``limit``, when given, must be an ``int`` >= 1; the server owns the maximum (10).
+    ``limit``, when given, must be an ``int`` >= 1; the server owns the maximum.
     """
     _check_positive_int("limit", limit)
     return {"q": q, "limit": _plain_int(limit)}

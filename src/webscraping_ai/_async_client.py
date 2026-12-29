@@ -351,7 +351,7 @@ class AsyncClient:
 
         ``q`` is part of an English location name (e.g. ``"austin"``); without
         it the most populous locations are returned. ``limit`` caps the count
-        (the server allows up to 10). Free; the API key is sent but not needed.
+        (the server checks its upper limit). Free; the API key is sent but not needed.
 
         Raises :class:`ValueError` before any request when ``limit`` is not an
         ``int`` >= 1.

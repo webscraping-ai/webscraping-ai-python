@@ -189,7 +189,7 @@ and `location` are sent as given.
 | `uule`     | `str`   | —          | Google-encoded location (`w+CAIQICI…` or `a+…`) |
 | `lat`      | `float` | —          | Latitude in decimal degrees (with `lon`)      |
 | `lon`      | `float` | —          | Longitude in decimal degrees (with `lat`)     |
-| `radius`   | `int`   | —          | Meters around `location` or `lat`/`lon`, 1–1000 |
+| `radius`   | `int`   | —          | Meters around `location` or `lat`/`lon` |
 
 Every search runs from one fixed location: `location`, `lat` + `lon` or `uule`,
 otherwise the capital of the `gl` country, so repeats and later pages are consistent.
@@ -227,8 +227,8 @@ absent when the engine does not show them, so use `.get()` for those.
 
 `client.serp_locations(q=None, *, limit=None)` looks up names for `serp`'s
 `location`. It is free and needs no API key (the client still sends it). Without `q`
-the most populous locations are returned; `limit` caps the count (the server allows
-up to 10). Raises `ValueError` before any request when `limit` is not an `int` >= 1.
+the most populous locations are returned; `limit` caps the count (the server
+checks its upper limit). Raises `ValueError` before any request when `limit` is not an `int` >= 1.
 `q` matches English names (e.g. `"petersburg"`); `serp`'s `location` also accepts
 local names for large cities.
 
